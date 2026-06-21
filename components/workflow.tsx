@@ -118,7 +118,7 @@ export function Workflow() {
             initial={{ opacity: 0, y: 20 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ delay: 0.1, duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-            className="heading-display text-[clamp(40px,6vw,84px)] heading-gradient"
+            className="heading-display heading-aurora text-[clamp(40px,6vw,84px)]"
           >
             How we <em>work</em>.
           </motion.h2>
@@ -129,7 +129,7 @@ export function Workflow() {
           <div className="h-[1px] bg-white/[0.06] w-full" />
           <div
             ref={progressRef}
-            className="absolute top-0 left-0 h-[1px] bg-gradient-to-r from-[var(--ember)] to-white/20 w-full origin-left"
+            className="absolute top-0 left-0 h-[1px] bg-gradient-to-r from-[var(--ember)] via-[var(--violet-bright)] to-[var(--cyan)] w-full origin-left"
             style={{ transform: 'scaleX(0)' }}
           />
           {/* Step dots */}

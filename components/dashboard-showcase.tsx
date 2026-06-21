@@ -75,7 +75,7 @@ function MonitoringView() {
               </span>
             </div>
             <div className="h-1 rounded-full bg-white/[0.06] overflow-hidden">
-              <div className="h-full rounded-full bg-white/40" style={{ width: `${agent.load}%` }} />
+              <div className="h-full rounded-full bg-gradient-to-r from-[var(--indigo)] to-[var(--violet-bright)]" style={{ width: `${agent.load}%` }} />
             </div>
           </div>
         ))}
@@ -124,7 +124,7 @@ function AnalyticsView() {
           {bars.map((h, i) => (
             <div key={i} className="flex-1 flex flex-col items-center gap-1">
               <div
-                className="w-full rounded-sm bg-white/25 hover:bg-white/40 transition-colors"
+                className="w-full rounded-sm bg-gradient-to-t from-[var(--indigo)]/50 to-[var(--violet-bright)]/70 hover:from-[var(--indigo)]/70 hover:to-[var(--violet-bright)] transition-colors"
                 style={{ height: `${h}%` }}
               />
               <span className="text-[9px] text-white/25">{days[i]}</span>
@@ -193,7 +193,7 @@ export function DashboardShowcase() {
             initial={{ opacity: 0, y: 12 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.5 }}
-            className="text-xs font-medium text-white/40 tracking-widest uppercase mb-4"
+            className="section-label mb-4"
           >
             Platform
           </motion.p>
@@ -201,7 +201,7 @@ export function DashboardShowcase() {
             initial={{ opacity: 0, y: 16 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ delay: 0.1, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-            className="heading-display text-[clamp(40px,5.5vw,80px)] text-white"
+            className="heading-display heading-aurora text-[clamp(36px,5vw,68px)]"
           >
             Everything you need to{' '}
             <br className="hidden sm:block" />
@@ -229,8 +229,8 @@ export function DashboardShowcase() {
                   onClick={() => setActiveView(v.id)}
                   className={`px-3 py-1 rounded-lg text-xs font-medium whitespace-nowrap transition-all duration-200 ${
                     activeView === v.id
-                      ? 'bg-white/[0.08] text-white/80'
-                      : 'text-white/30 hover:text-white/55'
+                      ? 'bg-[var(--indigo-soft)] text-[var(--indigo-bright)] border border-[var(--indigo)]/30'
+                      : 'text-white/35 hover:text-white/65'
                   }`}
                 >
                   {v.label}

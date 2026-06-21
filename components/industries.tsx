@@ -1,121 +1,197 @@
 'use client'
 
-import { useRef } from 'react'
-import { motion, useInView } from 'framer-motion'
+import { useState } from 'react'
+import Link from 'next/link'
 
-const industries = [
+const industriesList = [
   {
-    name: 'Healthcare',
-    description: 'Patient intake automation, records management, appointment workflows, and compliance reporting.',
-    metric: '40% reduction in admin overhead',
+    tabName: 'Legal',
+    title: 'AI for Legal & Law Firms',
+    sub: 'Custom AI for intake, case management, and document automation — built alongside attorneys, for attorneys.',
+    bullets: [
+      'Intake & lead qualification',
+      'Case lifecycle automation',
+      'Deadline & docket management',
+      'Document automation & discovery'
+    ],
+    link: '/industries/legal',
+    metric: '$330K/yr',
+    metricLabel: 'Annual savings',
+    metricCase: 'Agentic legal ops that scale caseload, not headcount.'
   },
   {
-    name: 'Real Estate',
-    description: 'Lead qualification, property matching, automated follow-ups, and deal pipeline management.',
-    metric: '3× more qualified leads',
+    tabName: 'Healthcare',
+    title: 'AI for Healthcare',
+    sub: 'AI for clinical documentation, claims processing, and patient operations — without disrupting the care team.',
+    bullets: [
+      'Claims processing & X12',
+      'Insurance verification & billing',
+      'ERA reconciliation',
+      'Patient scheduling & intake'
+    ],
+    link: '/industries/healthcare',
+    metric: '50%+',
+    metricLabel: 'Clearinghouse cost cut',
+    metricCase: 'End-to-end dental claims processing.'
   },
   {
-    name: 'Finance',
-    description: 'Risk assessment automation, compliance workflows, client reporting, and anomaly detection.',
-    metric: '99.9% reporting accuracy',
+    tabName: 'Insurance',
+    title: 'AI for Insurance',
+    sub: 'AI for claims, policy servicing, and document intelligence — reads what humans read, faster.',
+    bullets: [
+      'Claims processing',
+      'Policy servicing workflows',
+      'Compliance documentation',
+      'Cross-system reconciliation'
+    ],
+    link: '/industries/insurance',
+    metric: '85%',
+    metricLabel: 'Faster claims processing',
+    metricCase: 'Multi-carrier claims platform.'
   },
   {
-    name: 'E-Commerce',
-    description: 'Order processing, inventory alerts, customer support bots, and personalized recommendation engines.',
-    metric: '78% faster support resolution',
+    tabName: 'Financial',
+    title: 'AI for Financial Services',
+    sub: 'AI for compliance, KYC, fund administration, and advisory operations — designed for audit-grade environments.',
+    bullets: [
+      'KYC & investor onboarding',
+      'Fund administration workflows',
+      'Audit-grade capture',
+      'Multi-portal reconciliation'
+    ],
+    link: '/industries/financial-services',
+    metric: '200+',
+    metricLabel: 'LLCs onboarded',
+    metricCase: 'KYC automation for fund administration.'
   },
   {
-    name: 'SaaS',
-    description: 'Onboarding automation, churn prediction, product usage analytics, and in-app support agents.',
-    metric: '65% lower churn risk',
+    tabName: 'E-Commerce',
+    title: 'AI for E-Commerce',
+    sub: 'AI for support, retention, and revenue recovery — turning ticket volume into a revenue engine.',
+    bullets: [
+      'Support ticket automation',
+      'Refund-to-revenue recovery',
+      'Retention & CX workflows',
+      'Multi-brand support scaling'
+    ],
+    link: '/industries/ecommerce-d2c',
+    metric: '$200K/mo',
+    metricLabel: 'Recovered revenue',
+    metricCase: 'High-volume support turned revenue engine.'
   },
   {
-    name: 'Professional Services',
-    description: 'Proposal generation, client intake, billing automation, and project status reporting.',
-    metric: '50% faster client delivery',
+    tabName: 'Real Estate',
+    title: 'AI for Real Estate',
+    sub: 'AI for transaction operations, lead qualification, and property management workflows — built for scaled teams.',
+    bullets: [
+      'Lead response automation',
+      'Tenant communication',
+      'Market analysis & reporting',
+      'Transaction orchestration'
+    ],
+    link: '/industries/real-estate',
+    metric: '<5 min',
+    metricLabel: 'Avg. lead response',
+    metricCase: 'Lead response and tenant comms platform.'
   },
+  {
+    tabName: 'Professional',
+    title: 'AI for Professional Services',
+    sub: 'AI for client delivery, intake, and back-office operations — packaging firm expertise into systems that scale.',
+    bullets: [
+      'Knowledge capture',
+      'Deliverable automation',
+      'Expertise systematization',
+      'Onboarding & retrieval'
+    ],
+    link: '/industries/professional-services',
+    metric: '3x',
+    metricLabel: 'Delivery velocity',
+    metricCase: 'Firm expertise packaged into delivery systems.'
+  },
+  {
+    tabName: 'Manufacturing',
+    title: 'AI for Manufacturing',
+    sub: 'AI for market intelligence, supplier ops, and document-heavy workflows — built for industrial OEMs.',
+    bullets: [
+      'Field documentation',
+      'Service quality standardization',
+      'Back-office reconciliation',
+      'Market intelligence'
+    ],
+    link: '/industries/manufacturing',
+    metric: '100 hrs/mo',
+    metricLabel: 'Recovered',
+    metricCase: 'Agentic competitive intelligence at industrial scale.'
+  }
 ]
 
 export function Industries() {
-  const ref = useRef(null)
-  const isInView = useInView(ref, { once: true, margin: '-80px' })
+  const [activeIndex, setActiveIndex] = useState(0)
 
   return (
-    <section id="about" ref={ref} className="section-paper py-28 relative overflow-hidden">
-      <div className="max-w-7xl mx-auto px-6 relative">
-        {/* Header */}
-        <div className="mb-16">
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.5 }}
-            className="ember-bridge text-[var(--ink-2)] mb-8"
-          >
-            <span className="ember-dot" />
-            <span className="ember-bridge-label">Industries</span>
-            <span className="ember-bridge-rule" />
-          </motion.div>
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
-            <motion.h2
-              initial={{ opacity: 0, y: 16 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ delay: 0.1, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-              className="heading-display text-[clamp(40px,5.5vw,80px)] text-[var(--ink-0)]"
-            >
-              Built for your{' '}
-              <br className="hidden sm:block" />
-              <em>operation</em>.
-            </motion.h2>
-            <motion.p
-              initial={{ opacity: 0, y: 12 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ delay: 0.2, duration: 0.5 }}
-              className="text-sm text-[var(--ink-2)] max-w-xs text-balance sm:text-right leading-relaxed font-light"
-            >
-              We adapt our automation systems to the specific workflows,
-              compliance requirements, and growth models of each industry.
-            </motion.p>
-          </div>
+    <section className="industries-section" id="industries">
+      <div className="wide">
+        <div className="industries-head">
+          <h2 className="industries-title">
+            Built for the businesses<br />
+            that actually have to<br />
+            <span>work tomorrow.</span>
+          </h2>
         </div>
 
-        {/* Grid */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {industries.map((industry, i) => (
-            <motion.div
-              key={industry.name}
-              initial={{ opacity: 0, y: 24 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{
-                delay: 0.1 + i * 0.07,
-                duration: 0.6,
-                ease: [0.16, 1, 0.3, 1],
-              }}
+        {/* Tab List */}
+        <div className="ind-tabs" role="tablist">
+          {industriesList.map((ind, idx) => (
+            <button
+              key={ind.tabName}
+              className={`ind-tab ${activeIndex === idx ? 'is-active' : ''}`}
+              role="tab"
+              aria-selected={activeIndex === idx}
+              onClick={() => setActiveIndex(idx)}
             >
-              <div className="card-paper group relative h-full rounded-2xl p-6 cursor-default">
-                {/* Name as tag */}
-                <span className="inline-block text-[10px] font-medium text-[var(--ink-3)] tracking-widest uppercase mb-4">
-                  {industry.name}
-                </span>
+              {ind.tabName}
+            </button>
+          ))}
+        </div>
 
-                <h3
-                  className="text-lg font-semibold text-[var(--ink-0)] mb-2"
-                  style={{ fontFamily: 'var(--font-inter-tight)' }}
-                >
-                  {industry.name}
-                </h3>
-                <p className="text-sm text-[var(--ink-2)] leading-relaxed mb-5">
-                  {industry.description}
-                </p>
-
-                {/* Metric chip */}
-                <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[var(--paper-1)] border border-[var(--hairline)]">
-                  <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-[var(--ember)]">
-                    <polyline points="22 7 13.5 15.5 8.5 10.5 2 17" />
-                  </svg>
-                  <span className="text-[11px] text-[var(--ink-1)] font-medium">{industry.metric}</span>
+        {/* Panels */}
+        <div className="ind-panels">
+          {industriesList.map((ind, idx) => (
+            <article
+              key={ind.title}
+              className={`ind-panel ${activeIndex === idx ? 'is-active' : ''}`}
+              style={{ display: activeIndex === idx ? 'grid' : 'none' }}
+            >
+              <div className="ind-panel-body">
+                <div>
+                  <h3 className="ind-panel-title">{ind.title}</h3>
+                  <p className="ind-panel-sub">{ind.sub}</p>
+                </div>
+                <div>
+                  <ul className="ind-panel-bullets">
+                    {ind.bullets.map((bullet, bIdx) => (
+                      <li key={bIdx}>
+                        <span className="ind-dot"></span>
+                        {bullet}
+                      </li>
+                    ))}
+                  </ul>
+                  <Link className="link ind-panel-link" href={ind.link}>
+                    Learn more about {ind.tabName.toLowerCase()} →
+                  </Link>
                 </div>
               </div>
-            </motion.div>
+              <aside className="ind-panel-feature">
+                <div className="ind-panel-disc" aria-hidden="true"></div>
+                <span className="ind-panel-feature-eyebrow">Featured deployment</span>
+                <div>
+                  <div className="ind-panel-metric">{ind.metric}</div>
+                  <p className="ind-panel-metric-label">{ind.metricLabel}</p>
+                  <p className="ind-panel-metric-case">{ind.metricCase}</p>
+                </div>
+              </aside>
+            </article>
           ))}
         </div>
       </div>

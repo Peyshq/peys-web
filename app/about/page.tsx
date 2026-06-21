@@ -2,121 +2,163 @@
 
 import { Navbar } from '@/components/navbar'
 import { Footer } from '@/components/footer'
-import { motion } from 'framer-motion'
-import { ArrowLeft, ShieldAlert, Zap, Layers, Cpu } from 'lucide-react'
-import Link from 'next/link'
-
-const principles = [
-  {
-    icon: ShieldAlert,
-    title: 'Production-Grade Safety',
-    description: 'We don\'t build fragile prototypes. Our systems run in isolated sandboxes, featuring rigorous data validation layers and security guards to protect your customer records.',
-  },
-  {
-    icon: Zap,
-    title: 'Zero Friction Integration',
-    description: 'Your team won\'t need to learn a new tool. Our AI systems plug directly into the software you already use — like Slack, Salesforce, databases, and custom APIs.',
-  },
-  {
-    icon: Layers,
-    title: 'First-Principles Engineering',
-    description: 'We don\'t throw AI at random problems. We audit your workflows from the ground up to find the true bottlenecks, and construct custom pipelines for maximum ROI.',
-  },
-]
 
 export default function AboutPage() {
   return (
     <main className="min-h-screen bg-background text-foreground overflow-x-hidden flex flex-col justify-between">
-      <Navbar />
+      <Navbar darkHero={false} />
 
-      {/* Hero section */}
-      <section className="relative pt-36 pb-20 section-ink border-b border-white/[0.04]">
-        {/* Ambient glow */}
-        <div className="absolute top-0 right-1/4 w-[500px] h-[500px] rounded-full bg-white/[0.015] blur-[120px] pointer-events-none" />
-
-        <div className="max-w-4xl mx-auto px-6 relative z-10">
-          <Link
-            href="/"
-            className="inline-flex items-center gap-2 text-xs text-white/40 hover:text-white transition-colors mb-8 group font-mono uppercase tracking-widest"
-          >
-            <ArrowLeft className="w-3.5 h-3.5 transition-transform group-hover:-translate-x-1" />
-            Back to Home
-          </Link>
-
-          <div className="ember-bridge text-white/30 mb-8">
-            <span className="ember-dot" />
-            <span className="ember-bridge-label">Company</span>
-            <span className="ember-bridge-rule" />
-          </div>
-
-          <h1 className="heading-display text-[clamp(44px,7vw,96px)] heading-gradient leading-[0.95] mb-6">
-            Systems, not <em>tools</em>.
+      {/* Hero Section */}
+      <section className="about-hero">
+        <div className="about-hero-dots" aria-hidden="true"></div>
+        <div className="wide about-hero-inner">
+          <h1 className="about-hero-title">
+            A small studio,<br />
+            <span>building serious AI.</span>
           </h1>
-          <p className="text-base sm:text-lg text-white/45 font-light leading-relaxed max-w-2xl">
-            PEYS is an AI systems company. We build autonomous engines that execute operational workflows, eliminating repetitive friction.
+          <p className="about-hero-sub">
+            We partner with mid-market and enterprise teams to design, build, and deploy custom AI systems. Not chatbots. Not pilots. Real systems, owned by the client, measured by the money they move.
           </p>
         </div>
       </section>
 
-      {/* Main Narrative */}
-      <section className="section-ink py-24 flex-1">
-        <div className="max-w-4xl mx-auto px-6">
-          <div className="grid md:grid-cols-[1fr_2fr] gap-12 sm:gap-16 items-start">
-            {/* Left label */}
-            <div className="text-[10px] font-bold text-white/30 uppercase tracking-[0.2em] font-mono sticky top-28">
-              Our Vision
-            </div>
+      {/* Story Section */}
+      <section className="about-story">
+        <div className="wide">
+          <div className="about-story-text" style={{ maxWidth: '720px', margin: '0 auto' }}>
+            <h2 className="about-story-title" style={{ textAlign: 'center', marginBottom: '40px' }}>About us</h2>
+            <p>
+              Peys was founded in 2026 with the belief that AI would change the way we work, play, and live... forever. In the early days, we were one of only a handful of teams successfully deploying production-ready systems for real-world business — this remains true to this day. While the rest of the world was treating AI like a fun new toy, we were obsessively figuring out how it can be used to provide massive leverage for real businesses.
+            </p>
+            <p>
+              So we built a small senior team that focuses on practical execution over hype: integrating directly into the tools companies already use, building systems that are reliable in the real world, and creating long-term AI architecture that compounds over time. From autonomous workflows to intelligent data systems, we help forward-thinking companies build businesses where AI becomes part of the operating core.
+            </p>
+            <p>
+              Today we run engagements across multiple industries from a few offices and a globally-distributed studio. Same approach every time: understand the operation, build around it, prove the ROI.
+            </p>
+          </div>
+        </div>
+      </section>
 
-            {/* Right paragraph flow */}
-            <div className="space-y-8 text-sm sm:text-base font-light text-white/45 leading-relaxed">
-              <p>
-                Most business software today is built to be clicked. We believe the next generation of operations belongs to systems that run themselves, querying, writing, and executing workflows in the background.
-              </p>
-              <p>
-                At PEYS, we partner with mid-market operators to audit internal transaction channels and automate them. We don&apos;t sell canned SaaS packages. We code custom, production-grade AI infrastructure tailored to your exact database schemas and business constraints.
-              </p>
-              <p>
-                By linking modern LLM reasoning with secure database triggers, we remove human copy-paste tasks, reduce operational overhead, and allow teams to focus on high-leverage growth.
-              </p>
+      {/* Numbers Section */}
+      <section className="about-numbers">
+        <div className="wide">
+          <div className="about-numbers-card">
+            <div className="about-numbers-disc" aria-hidden="true"></div>
+            <div className="about-numbers-dots" aria-hidden="true"></div>
+            <div className="about-numbers-head">
+              <h2>Real systems.<br />Real receipts.</h2>
+            </div>
+            <div className="about-numbers-stats">
+              <div className="about-numbers-stat">
+                <div className="stat-v">60+</div>
+                <div className="stat-l">AI systems shipped to production</div>
+              </div>
+              <div className="about-numbers-stat">
+                <div className="stat-v">11+</div>
+                <div className="stat-l">Industries in production today</div>
+              </div>
+              <div className="about-numbers-stat">
+                <div className="stat-v is-ember">$13M+</div>
+                <div className="stat-l">Total ROI produced for clients</div>
+              </div>
+              <div className="about-numbers-stat">
+                <div className="stat-v">2026</div>
+                <div className="stat-l">Founded to build serious AI</div>
+              </div>
             </div>
           </div>
+        </div>
+      </section>
 
-          {/* Section Divider */}
-          <div className="h-px bg-white/[0.06] my-24" />
+      {/* Beliefs Section */}
+      <section className="about-beliefs">
+        <div className="wide">
+          <div className="about-beliefs-head">
+            <h2 className="beliefs-title">What we believe.</h2>
+            <p className="beliefs-sub">Three convictions the studio is built on. Not a mission statement. Just the things you'd notice in our work.</p>
+          </div>
+          <div className="about-beliefs-grid">
+            <article className="belief-card">
+              <div className="belief-top">
+                <span className="belief-num">01</span>
+                <span className="belief-dot"></span>
+              </div>
+              <div>
+                <h3>ROI drives every decision.</h3>
+                <p>Every engagement is anchored to a number — recovered revenue, cost saved, hours reclaimed. We model the math three ways before any code is written. If the math doesn't work, we say so.</p>
+              </div>
+            </article>
+            <article className="belief-card">
+              <div className="belief-top">
+                <span className="belief-num">02</span>
+                <span className="belief-dot"></span>
+              </div>
+              <div>
+                <h3>Build around the operator.</h3>
+                <p>We don't ask teams to learn new tools. We embed inside the practice management system, the CMS, the ERP — wherever the work already happens. The system has to feel like a weight off, not a workflow change.</p>
+              </div>
+            </article>
+            <article className="belief-card">
+              <div className="belief-top">
+                <span className="belief-num">03</span>
+                <span className="belief-dot"></span>
+              </div>
+              <div>
+                <h3>Clients own everything.</h3>
+                <p>Source code in their repos. Models in their name. Deployments in their cloud. We do not hold the keys to anything. The day we walk away, the system keeps running.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
 
-          {/* Principles Grid */}
-          <div className="grid md:grid-cols-[1fr_2fr] gap-12 sm:gap-16 items-start">
-            {/* Left label */}
-            <div className="text-[10px] font-bold text-white/30 uppercase tracking-[0.2em] font-mono">
-              Engineering Principles
+
+      {/* Careers Section */}
+      <section className="about-careers" id="careers">
+        <div className="wide">
+          <div className="about-careers-card">
+            <div>
+              <h2>We're hiring across <br />strategy, engineering, and ops.</h2>
+              <p>Open roles right now. We hire late and slow — the senior bar is high, and the work is real.</p>
             </div>
+            <div className="about-careers-actions">
+              <a className="btn btn-primary btn-lg" href="/career">
+                See open roles
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                  <path d="M3 7h8M8 4l3 3-3 3" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"></path>
+                </svg>
+              </a>
+              <a className="link" href="mailto:support@peys.me">support@peys.me →</a>
+            </div>
+          </div>
+        </div>
+      </section>
 
-            {/* Right grid */}
-            <div className="grid sm:grid-cols-3 gap-6">
-              {principles.map((principle, idx) => {
-                const Icon = principle.icon
-                return (
-                  <div
-                    key={idx}
-                    className="rounded-2xl border border-white/[0.04] bg-[#0c0c0e]/30 p-6 flex flex-col justify-between min-h-[220px] hover:border-white/[0.08] transition-all duration-300"
-                  >
-                    <div className="w-9 h-9 rounded-lg bg-orange-500/10 border border-orange-500/20 flex items-center justify-center mb-6">
-                      <Icon className="w-4.5 h-4.5 text-orange-400" />
-                    </div>
-                    <div>
-                      <h3
-                        className="text-sm font-semibold text-white mb-2 tracking-tight"
-                        style={{ fontFamily: 'var(--font-heading)' }}
-                      >
-                        {principle.title}
-                      </h3>
-                      <p className="text-[11px] text-white/30 leading-relaxed font-light">
-                        {principle.description}
-                      </p>
-                    </div>
-                  </div>
-                )
-              })}
+      {/* Closing CTA */}
+      <section id="book-a-call-cta" className="closing-cta">
+        <div className="wide">
+          <div className="closing-card">
+            <div className="closing-disc" aria-hidden="true"></div>
+            <div className="closing-dots" aria-hidden="true"></div>
+            <div className="closing-top">
+              <h2 className="closing-title">
+                Ready to become<br />
+                <span>AI-Native?</span>
+              </h2>
+            </div>
+            <div className="closing-bottom">
+              <p className="closing-sub">
+                Book a 30-minute conversation. We'll map the highest-leverage workflows in your business and tell you whether AI is the right answer.
+              </p>
+              <div className="closing-actions">
+                <a href="/contact" className="btn btn-on-dark btn-lg">
+                  Get in touch
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                    <path d="M3 7h8M8 4l3 3-3 3" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"></path>
+                  </svg>
+                </a>
+              </div>
             </div>
           </div>
         </div>

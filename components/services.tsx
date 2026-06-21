@@ -34,7 +34,7 @@ function AgentTerminal() {
     '» [AGENT] Parsing knowledge base article KB-902',
     '» [LOGIC] Checking CRM: Tier 1 Enterprise customer',
     '» [AGENT] Writing custom sync patch...',
-    '» [ACTION] Testing endpoint: https://api.peys.me/sync',
+    '» [ACTION] Testing endpoint: https://api.peys.io/sync',
     '» [SYSTEM] Test passed. Latency 14ms.',
     '» [SEND] Replied to customer with custom patch solution',
     '» [STATUS] Ticket resolved in 420ms.'
@@ -101,10 +101,10 @@ function WorkflowNodes() {
       <svg className="absolute inset-0 w-full h-full pointer-events-none overflow-visible" viewBox="0 0 200 240" fill="none">
         <path d="M 100 40 L 100 200" stroke="rgba(255,255,255,0.06)" strokeWidth="2" />
         {/* Animated flow dots */}
-        <circle r="3" fill="#e8572a">
+        <circle r="3" fill="#828fff">
           <animateMotion dur="2.2s" repeatCount="indefinite" path="M 100 40 L 100 200" />
         </circle>
-        <circle r="3" fill="#e8572a">
+        <circle r="3" fill="#828fff">
           <animateMotion dur="2.2s" begin="1.1s" repeatCount="indefinite" path="M 100 40 L 100 200" />
         </circle>
       </svg>
@@ -211,15 +211,15 @@ function AnalyticsChart() {
           <path
             d="M 0 42 C 40 35, 80 22, 120 18 L 160 5"
             fill="none"
-            stroke="#e8572a"
+            stroke="#828fff"
             strokeWidth="2.5"
           />
 
           {/* Glowing markers */}
-          <circle cx="0" cy="42" r="3.5" fill="#080808" stroke="#e8572a" strokeWidth="1.5" />
-          <circle cx="53.3" cy="36.5" r="3.5" fill="#080808" stroke="#e8572a" strokeWidth="1.5" />
-          <circle cx="106.6" cy="20.5" r="3.5" fill="#080808" stroke="#e8572a" strokeWidth="1.5" />
-          <circle cx="160" cy="5" r="4.5" fill="#080808" stroke="#e8572a" strokeWidth="2.5" className="animate-pulse" />
+          <circle cx="0" cy="42" r="3.5" fill="#080808" stroke="#828fff" strokeWidth="1.5" />
+          <circle cx="53.3" cy="36.5" r="3.5" fill="#080808" stroke="#828fff" strokeWidth="1.5" />
+          <circle cx="106.6" cy="20.5" r="3.5" fill="#080808" stroke="#828fff" strokeWidth="1.5" />
+          <circle cx="160" cy="5" r="4.5" fill="#080808" stroke="#828fff" strokeWidth="2.5" className="animate-pulse" />
 
           {/* Hover tracker line */}
           {hoveredIndex !== null && (
@@ -236,8 +236,8 @@ function AnalyticsChart() {
 
           <defs>
             <linearGradient id="gradient-fill" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#e8572a" stopOpacity="0.3" />
-              <stop offset="100%" stopColor="#e8572a" stopOpacity="0" />
+              <stop offset="0%" stopColor="#828fff" stopOpacity="0.3" />
+              <stop offset="100%" stopColor="#828fff" stopOpacity="0" />
             </linearGradient>
           </defs>
         </svg>
@@ -337,7 +337,7 @@ function CodeQueryRunner() {
       {/* Code Editor Header */}
       <div className="flex items-center justify-between px-4 py-2 border-b border-white/[0.04] bg-[#0c0c0e]">
         <div className="flex items-center gap-2">
-          <FileCode className="w-3.5 h-3.5 text-orange-400/80" />
+          <FileCode className="w-3.5 h-3.5 text-violet-400/80" />
           <span className="text-[9px] text-white/30">vector-sync-scheduler.sql</span>
         </div>
         <button
@@ -346,7 +346,7 @@ function CodeQueryRunner() {
           className={`px-3 py-1 rounded text-[9px] font-bold flex items-center gap-1 transition-all border ${
             isRunning
               ? 'border-white/10 text-white/30 bg-transparent cursor-not-allowed'
-              : 'border-orange-500/30 text-orange-400 bg-orange-500/[0.04] hover:bg-orange-500/[0.08] hover:border-orange-500/50'
+              : 'border-violet-500/30 text-violet-400 bg-violet-500/[0.04] hover:bg-violet-500/[0.08] hover:border-violet-500/50'
           }`}
         >
           {isRunning ? (
@@ -367,10 +367,10 @@ function CodeQueryRunner() {
       <div className="p-4 flex-1 flex flex-col justify-between gap-4 h-[180px]">
         {/* Code view */}
         <pre className="text-white/45">
-          <span className="text-orange-400 font-semibold">SELECT</span> p.email, a.summary{'\n'}
-          <span className="text-orange-400 font-semibold">FROM</span> raw_leads p{'\n'}
-          <span className="text-orange-400 font-semibold">JOIN</span> ai_analysis a <span className="text-orange-400 font-semibold">ON</span> p.id = a.lead_id{'\n'}
-          <span className="text-orange-400 font-semibold">WHERE</span> a.score &gt; <span className="text-blue-400">0.92</span>;
+          <span className="text-violet-400 font-semibold">SELECT</span> p.email, a.summary{'\n'}
+          <span className="text-violet-400 font-semibold">FROM</span> raw_leads p{'\n'}
+          <span className="text-violet-400 font-semibold">JOIN</span> ai_analysis a <span className="text-violet-400 font-semibold">ON</span> p.id = a.lead_id{'\n'}
+          <span className="text-violet-400 font-semibold">WHERE</span> a.score &gt; <span className="text-blue-400">0.92</span>;
         </pre>
 
         {/* Dynamic output console */}
@@ -437,8 +437,10 @@ export function Services() {
       ref={sectionRef}
       className="section-ink py-32 relative overflow-hidden"
     >
-      {/* Background radial highlight */}
+      {/* Background radial highlight + cool depth bloom */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] rounded-full bg-white/[0.01] blur-[140px] pointer-events-none" />
+      <div className="absolute top-[20%] right-[4%] w-[420px] h-[420px] rounded-full glow-violet blur-[120px] pointer-events-none opacity-50" />
+      <div className="absolute bottom-[12%] left-[2%] w-[360px] h-[360px] rounded-full glow-ember blur-[120px] pointer-events-none opacity-40" />
 
       <div className="max-w-7xl mx-auto px-6 relative z-10">
         {/* Header */}
@@ -452,7 +454,7 @@ export function Services() {
             Capabilities
           </motion.p>
 
-          <h2 className="heading-display text-[clamp(44px,7vw,100px)] heading-gradient leading-[0.95] inline-flex flex-wrap justify-center gap-x-[0.3em]">
+          <h2 className="heading-display heading-aurora text-[clamp(44px,7vw,100px)] leading-[0.95] inline-flex flex-wrap justify-center gap-x-[0.3em]">
             Systems, not <em>tools</em>.
           </h2>
 
@@ -572,10 +574,10 @@ export function Services() {
             <div className="flex-1 flex flex-col justify-between pr-2">
               <div>
                 <div className="flex items-center gap-2 mb-4">
-                  <div className="w-8 h-8 rounded-lg bg-orange-500/10 border border-orange-500/20 flex items-center justify-center">
-                    <Database className="w-4 h-4 text-orange-400" />
+                  <div className="w-8 h-8 rounded-lg bg-violet-500/10 border border-violet-500/20 flex items-center justify-center">
+                    <Database className="w-4 h-4 text-violet-400" />
                   </div>
-                  <span className="text-[10px] font-semibold text-orange-400 tracking-[0.15em] uppercase">
+                  <span className="text-[10px] font-semibold text-violet-400 tracking-[0.15em] uppercase">
                     Data Sync
                   </span>
                 </div>

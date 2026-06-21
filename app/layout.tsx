@@ -1,6 +1,7 @@
 import { Analytics } from '@vercel/analytics/react'
 import type { Metadata, Viewport } from 'next'
 import { Inter, Inter_Tight } from 'next/font/google'
+import { SmoothScroll } from '@/components/smooth-scroll'
 import './globals.css'
 
 const inter = Inter({
@@ -16,38 +17,38 @@ const interTight = Inter_Tight({
 })
 
 export const metadata: Metadata = {
-  title: 'PEYS — Build AI Systems That Run Your Business',
+  title: 'Peys',
   description:
-    'PEYS is an AI Systems Company. We design and deploy AI agents, workflow automations, and custom software that eliminate repetitive work, reduce costs, and scale operations.',
+    'We design, build, and deploy custom AI systems for real businesses.',
   keywords: [
     'AI automation',
+    'custom AI systems',
     'workflow automation',
-    'AI agents',
-    'business automation',
-    'AI consulting',
-    'enterprise AI',
+    'AI engineering',
+    'AI partner',
+    'mid-market AI solutions',
   ],
   openGraph: {
-    title: 'PEYS — Build AI Systems That Run Your Business',
+    title: 'Peys',
     description:
-      'We design and deploy AI agents, workflow automations, and custom software that eliminate repetitive work and unlock growth.',
+      'We design, build, and deploy custom AI systems for real businesses.',
     type: 'website',
     locale: 'en_US',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'PEYS — Build AI Systems That Run Your Business',
+    title: 'Peys',
     description:
-      'We design and deploy AI agents, workflow automations, and custom software that eliminate repetitive work and unlock growth.',
+      'We design, build, and deploy custom AI systems for real businesses.',
   },
   robots: {
     index: true,
     follow: true,
   },
   icons: {
-    icon: '/peys-logo.svg',
-    shortcut: '/peys-logo.svg',
-    apple: '/peys-logo.svg',
+    icon: '/brand_assets/brand_logo.svg',
+    shortcut: '/brand_assets/brand_logo.svg',
+    apple: '/brand_assets/brand_logo.svg',
   },
 }
 
@@ -68,6 +69,7 @@ export default function RootLayout({
       className={`${inter.variable} ${interTight.variable} bg-background`}
     >
       <body className="font-sans antialiased bg-background text-foreground">
+        <SmoothScroll />
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
